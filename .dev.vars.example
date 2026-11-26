@@ -1,0 +1,23 @@
+# 复制本文件为 .dev.vars 用于本地开发，生产环境请使用 `wrangler secret put` 注入
+
+# JWT 签名密钥（建议 32 位以上随机字符串）
+JWT_SECRET=dev-frog-transfer-jwt-secret-change-in-production-32chars
+
+# 初始管理员账号（首次访问登录页时会自动初始化该管理员）
+ADMIN_EMAIL=admin@frogtransfer.local
+ADMIN_PASSWORD=admin123456
+
+# 可选：配置以下 R2 S3 凭证后自动开启「浏览器直传 R2 预签名 URL」模式
+# 本地开发不填则自动走 Worker 流式代理到模拟 R2（零配置直接可用）
+# R2_ACCOUNT_ID=your-cloudflare-account-id
+# R2_ACCESS_KEY_ID=your-r2-access-key-id
+# R2_SECRET_ACCESS_KEY=your-r2-secret-access-key
+# R2_PUBLIC_BASE_URL=https://dl.yourdomain.com
+
+# 可选：Cloudflare Turnstile 防刷人机验证
+# TURNSTILE_SITE_KEY=
+# TURNSTILE_SECRET_KEY=
+
+# 可选：Resend 邮件发信密钥（用于邮箱验证码登录；未配置时本地开发会在控制台打印验证码）
+# RESEND_API_KEY=
+# RESEND_FROM=FrogTransfer <noreply@yourdomain.com>
